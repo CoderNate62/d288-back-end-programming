@@ -1,10 +1,16 @@
-package edu.wgu.d288_backend.config;
+package com.example.config;
 
 import edu.wgu.d288_backend.entities.*;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.rest.core.config.RepositoryRestConfiguration;
 import org.springframework.data.rest.webmvc.config.RepositoryRestConfigurer;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
+
+import com.example.entities.Country;
+import com.example.entities.Customer;
+import com.example.entities.Division;
+import com.example.entities.Excursion;
+import com.example.entities.Vacation;
 
 /**
  * <h1>RestDataConfig</h1>

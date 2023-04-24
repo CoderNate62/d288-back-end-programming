@@ -1,6 +1,6 @@
 package com.example.entities;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.Set;
@@ -88,11 +88,11 @@ public class Excursion {
     }
 
     public Set<CartItem> getCartItems() {
-        return cartitems;
+        return cartItems;
     }
 
-    public void setCartItems(Set<CartItem> cartitems) {
-        this.cartitems = cartitems;
+    public void setCartItems(Set<CartItem> cartItems) {
+        this.cartItems = cartItems;
     }
 
 }

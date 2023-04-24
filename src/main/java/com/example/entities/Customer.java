@@ -1,6 +1,10 @@
 package com.example.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 import java.util.Date;
 import java.util.Set;
 
@@ -11,16 +15,28 @@ public class Customer {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank
+    @Size(min = 1, max = 50)
     private String firstName;
 
+    @NotBlank
+    @Size(min = 1, max = 50)
     private String lastName;
 
+    @NotBlank
+    @Size(min = 1, max = 100)
     private String address;
 
+    @NotBlank
+    @Size(min = 1, max = 50)
     private String city;
 
+    @NotBlank
+    @Size(min = 1, max = 20)
     private String postal_code;
 
+    @NotBlank
+    @Pattern(regexp = "^\\+?[1-9]\\d{1,14}$")
     private String phone;
 
     private Date create_date;
@@ -28,6 +44,7 @@ public class Customer {
     private Date last_update;
 
     @ManyToOne
+    @NotNull
     @JoinColumn(name = "division_id")
     private Division division;
 

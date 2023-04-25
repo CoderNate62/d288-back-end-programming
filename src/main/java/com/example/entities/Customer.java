@@ -9,27 +9,27 @@ import java.util.Date;
 import java.util.Set;
 
 @Entity
+@Table(name = "customers")
 public class Customer {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "customer_id")
     private Long id;
 
     @NotBlank
     @Size(min = 1, max = 50)
+    @Column(name = "customer_first_name")
     private String firstName;
 
     @NotBlank
     @Size(min = 1, max = 50)
+    @Column(name = "customer_last_name")
     private String lastName;
 
     @NotBlank
     @Size(min = 1, max = 100)
     private String address;
-
-    @NotBlank
-    @Size(min = 1, max = 50)
-    private String city;
 
     @NotBlank
     @Size(min = 1, max = 20)
@@ -83,14 +83,6 @@ public class Customer {
 
     public void setAddress(String address) {
         this.address = address;
-    }
-
-    public String getCity() {
-        return city;
-    }
-
-    public void setCity(String city) {
-        this.city = city;
     }
 
     public String getPostalCode() {

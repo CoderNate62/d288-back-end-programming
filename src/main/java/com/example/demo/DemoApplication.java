@@ -6,8 +6,15 @@ import com.example.entities.Customer;
 import com.example.services.CustomerService;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
+import org.springframework.boot.autoconfigure.domain.EntityScan;
+
 
 @SpringBootApplication
+@ComponentScan(basePackages = {"com.example"})
+@EntityScan("com.example.entities")
+@EnableJpaRepositories(basePackages = {"com.example.dao"})
 public class DemoApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(DemoApplication.class, args);
@@ -21,7 +28,6 @@ public class DemoApplication {
 				customer1.setFirstName("John");
 				customer1.setLastName("Doe");
 				customer1.setAddress("123 Main St");
-				customer1.setCity("Los Angeles");
 				customer1.setPostalCode("90001");
 				customer1.setPhone("123-456-7890");
 				customerService.save(customer1);
@@ -30,7 +36,6 @@ public class DemoApplication {
 				customer2.setFirstName("Jane");
 				customer2.setLastName("Smith");
 				customer2.setAddress("456 Oak St");
-				customer2.setCity("Chicago");
 				customer2.setPostalCode("60601");
 				customer2.setPhone("234-567-8901");
 				customerService.save(customer2);
@@ -39,7 +44,6 @@ public class DemoApplication {
 				customer3.setFirstName("Michael");
 				customer3.setLastName("Johnson");
 				customer3.setAddress("789 Pine St");
-				customer3.setCity("New York");
 				customer3.setPostalCode("10001");
 				customer3.setPhone("345-678-9012");
 				customerService.save(customer3);
@@ -48,7 +52,6 @@ public class DemoApplication {
 				customer4.setFirstName("Emily");
 				customer4.setLastName("Brown");
 				customer4.setAddress("1357 Elm St");
-				customer4.setCity("San Francisco");
 				customer4.setPostalCode("94102");
 				customer4.setPhone("456-789-0123");
 				customerService.save(customer4);
@@ -57,7 +60,6 @@ public class DemoApplication {
 				customer5.setFirstName("William");
 				customer5.setLastName("Davis");
 				customer5.setAddress("2468 Maple St");
-				customer5.setCity("Houston");
 				customer5.setPostalCode("77001");
 				customer5.setPhone("567-890-1234");
 				customerService.save(customer5);

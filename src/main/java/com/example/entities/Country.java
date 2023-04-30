@@ -3,6 +3,7 @@ package com.example.entities;
 import jakarta.persistence.*;
 import java.util.Date;
 import java.util.Set;
+import com.fasterxml.jackson.annotation.JsonBackReference;
 
 @Entity
 @Table(name = "countries")
@@ -16,11 +17,14 @@ public class Country {
     @Column(name = "country")
     private String country_name;
 
+    @Column(name = "create_date")
     private Date create_date;
 
+    @Column(name = "last_update")
     private Date last_update;
 
-    @OneToMany(mappedBy = "country")
+    @JsonBackReference(value = "country-division")
+    @OneToMany(mappedBy = "country", fetch = FetchType.LAZY)
     private Set<Division> divisions;
 
     // getters and setters

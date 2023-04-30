@@ -3,32 +3,43 @@ package com.example.entities;
 import jakarta.persistence.*;
 import java.util.Date;
 import java.util.Set;
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIdentityInfo;
+import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 
+@JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "id")
 @Entity
+@Table(name = "cart_items")
 public class CartItem {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "cart_item_id")
     private Long id;
 
+    @JsonBackReference(value = "vacation-cartitem")
     @ManyToOne
     @JoinColumn(name = "vacation_id")
     private Vacation vacation;
 
-    @ManyToMany
+
+    @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
-            name = "cart_item_excursion",
+            name = "excursion_cartitem",
             joinColumns = @JoinColumn(name = "cart_item_id"),
             inverseJoinColumns = @JoinColumn(name = "excursion_id")
     )
     private Set<Excursion> excursions;
 
+    @JsonBackReference(value = "cart-cartitem")
     @ManyToOne
     @JoinColumn(name = "cart_id")
     private Cart cart;
 
+    @Column(name = "create_date")
     private Date create_date;
 
+    @Column(name = "last_update")
     private Date last_update;
 
     // getters and setters

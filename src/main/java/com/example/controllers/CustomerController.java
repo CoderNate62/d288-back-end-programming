@@ -2,13 +2,19 @@ package com.example.controllers;
 
 import com.example.entities.Customer;
 import com.example.services.CustomerService;
+import com.example.dao.CountryRepository;
+import com.example.dao.DivisionRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import com.example.entities.Country;
+import com.example.entities.Division;
+import java.net.URL;
 
 import jakarta.validation.Valid;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/customers")
@@ -16,6 +22,12 @@ public class CustomerController {
 
     @Autowired
     private CustomerService customerService;
+
+    @Autowired
+    private CountryRepository countryRepository;
+
+    @Autowired
+    private DivisionRepository divisionRepository;
 
     @GetMapping
     public ResponseEntity<List<Customer>> getAllCustomers() {
@@ -30,9 +42,41 @@ public class CustomerController {
     }
 
     @PostMapping
-    public ResponseEntity<Customer> createCustomer(@Valid @RequestBody Customer customer) {
-        Customer newCustomer = customerService.save(customer);
-        return new ResponseEntity<>(newCustomer, HttpStatus.CREATED);
+    public ResponseEntity<Customer> createCustomer(@Valid @RequestBody Map<String, Object> customerData) {
+        try {
+
+            // Parse the country URL and extract the ID
+            URL countryUrl = new URL((String) customerData.get("country"));
+            String[] countryPathParts = countryUrl.getPath().split("/");
+            Long countryId = Long.parseLong(countryPathParts[countryPathParts.length - 1]);
+
+            // Parse the division URL and extract the ID
+            URL divisionUrl = new URL((String) customerData.get("division"));
+            String[] divisionPathParts = divisionUrl.getPath().split("/");
+            Long divisionId = Long.parseLong(divisionPathParts[divisionPathParts.length - 1]);
+
+            // Get the country and division objects by their IDs
+            Country country = countryRepository.findById(countryId).orElse(null);
+            Division division = divisionRepository.findById(divisionId).orElse(null);
+
+            // Create a new Customer object and set its properties from the received data
+            Customer customer = new Customer();
+            customer.setFirstName((String) customerData.get("firstName"));
+            customer.setLastName((String) customerData.get("lastName"));
+            customer.setAddress((String) customerData.get("address"));
+            customer.setPostalCode((String) customerData.get("postal_code"));
+            customer.setPhone((String) customerData.get("phone"));
+            customer.setDivision(division);
+
+            // Save the new customer
+            Customer newCustomer = customerService.save(customer);
+            return new ResponseEntity<>(newCustomer, HttpStatus.CREATED);
+
+        } catch (Exception e) {
+            // Log the exception and return an error response
+            System.err.println("Error creating customer: " + e.getMessage());
+            return new ResponseEntity<>(null, HttpStatus.BAD_REQUEST);
+        }
     }
 
     @PutMapping("/{id}")

@@ -6,6 +6,5 @@ import org.springframework.stereotype.Repository;
 import org.springframework.web.bind.annotation.CrossOrigin;
 
 @Repository
-@CrossOrigin(origins = "*", allowedHeaders = "*")
 public interface CountryRepository extends JpaRepository<Country, Long> {
 }

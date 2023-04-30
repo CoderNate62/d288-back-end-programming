@@ -7,6 +7,8 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import java.util.Date;
 import java.util.Set;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.fasterxml.jackson.annotation.JsonBackReference;
 
 @Entity
 @Table(name = "customers")
@@ -29,26 +31,32 @@ public class Customer {
 
     @NotBlank
     @Size(min = 1, max = 100)
+    @Column(name = "address")
     private String address;
 
     @NotBlank
     @Size(min = 1, max = 20)
+    @Column(name = "postal_code")
     private String postal_code;
 
     @NotBlank
     @Pattern(regexp = "^\\+?[1-9]\\d{1,14}$")
+    @Column(name = "phone")
     private String phone;
 
+    @Column(name = "create_date")
     private Date create_date;
 
+    @Column(name = "last_update")
     private Date last_update;
 
+    @JsonBackReference(value = "division-customer")
     @ManyToOne
-    @NotNull
     @JoinColumn(name = "division_id")
     private Division division;
 
-    @OneToMany(mappedBy = "customer")
+    @JsonManagedReference(value = "customer-cart")
+    @OneToMany(mappedBy = "customer", fetch = FetchType.EAGER)
     private Set<Cart> carts;
 
     // getters and setters

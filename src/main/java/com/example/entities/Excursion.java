@@ -4,29 +4,41 @@ import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.Set;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIdentityInfo;
+import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 
+@JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "id")
 @Entity
+@Table(name = "excursions")
 public class Excursion {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "excursion_id")
     private Long id;
 
+    @Column(name = "excursion_title")
     private String excursion_title;
 
+    @Column(name = "excursion_price")
     private BigDecimal excursion_price;
 
+    @Column(name = "image_url")
     private String image_URL;
 
+    @Column(name = "create_date")
     private Date create_date;
 
     private Date last_update;
 
+    @JsonBackReference(value = "vacation-excursion")
     @ManyToOne
     @JoinColumn(name = "vacation_id")
     private Vacation vacation;
 
-    @ManyToMany(mappedBy = "excursions")
+    @ManyToMany(mappedBy = "excursions", fetch = FetchType.LAZY)
     private Set<CartItem> cartItems;
 
     // getters and setters

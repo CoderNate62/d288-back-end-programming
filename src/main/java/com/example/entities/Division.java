@@ -2,6 +2,9 @@ package com.example.entities;
 
 import jakarta.persistence.*;
 import java.util.Date;
+import java.util.List;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.fasterxml.jackson.annotation.JsonBackReference;
 
 @Entity
 @Table(name = "divisions")
@@ -15,13 +18,20 @@ public class Division {
     @Column(name = "division")
     private String division_name;
 
+    @Column(name = "create_date")
     private Date create_date;
 
+    @Column(name = "last_update")
     private Date last_update;
 
+    @JsonBackReference(value = "country-division")
     @ManyToOne
     @JoinColumn(name = "country_id")
     private Country country;
+
+    @JsonManagedReference(value = "division-customer")
+    @OneToMany(mappedBy = "division", fetch = FetchType.LAZY)
+    private List<Customer> customers;
 
     // getters and setters
 
@@ -63,6 +73,14 @@ public class Division {
 
     public void setCountry(Country country) {
         this.country = country;
+    }
+
+    public List<Customer> getCustomers() {
+        return customers;
+    }
+
+    public void setCustomers(List<Customer> customers) {
+        this.customers = customers;
     }
 
 }

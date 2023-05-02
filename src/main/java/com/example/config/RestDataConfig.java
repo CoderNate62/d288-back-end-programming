@@ -11,9 +11,6 @@ import com.example.entities.Division;
 import com.example.entities.Excursion;
 import com.example.entities.Vacation;
 
-import org.springframework.web.servlet.config.annotation.CorsRegistry;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
-
 /**
  * <h1>RestDataConfig</h1>
  * per course instructions include this code to configure the rest api end-points exposed for the project
@@ -25,7 +22,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
  * @since 2023-02-27
  */
 @Configuration
-public class RestDataConfig implements RepositoryRestConfigurer, WebMvcConfigurer {
+public class RestDataConfig implements RepositoryRestConfigurer {
 
     /**
      * This method exposes standard rest api end points for the following classes:
@@ -51,8 +48,11 @@ public class RestDataConfig implements RepositoryRestConfigurer, WebMvcConfigure
         config.setMaxPageSize(Integer.MAX_VALUE);
 
         cors.addMapping("/**")
-                .allowedOrigins("http://localhost:4200")
-                .allowedMethods("GET", "POST", "PUT", "DELETE", "HEAD", "OPTIONS");
+                .allowedOrigins("*")
+                .allowedMethods("*")
+                .allowedHeaders("*")
+                .allowCredentials(false)
+                .maxAge(3600);
 
 
     }

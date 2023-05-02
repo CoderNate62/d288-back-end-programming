@@ -13,6 +13,7 @@ import com.example.entities.Division;
 import java.net.URL;
 
 import jakarta.validation.Valid;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -30,9 +31,15 @@ public class CustomerController {
     private DivisionRepository divisionRepository;
 
     @GetMapping
-    public ResponseEntity<List<Customer>> getAllCustomers() {
+    public ResponseEntity<Map<String, Object>> getAllCustomers() {
         List<Customer> customers = customerService.findAll();
-        return new ResponseEntity<>(customers, HttpStatus.OK);
+        Map<String, List<Customer>> embeddedCustomers = new HashMap<>();
+        embeddedCustomers.put("customers", customers);
+
+        Map<String, Object> responseBody = new HashMap<>();
+        responseBody.put("_embedded", embeddedCustomers);
+
+        return new ResponseEntity<>(responseBody, HttpStatus.OK);
     }
 
     @GetMapping("/{id}")
@@ -44,16 +51,28 @@ public class CustomerController {
     @PostMapping
     public ResponseEntity<Customer> createCustomer(@Valid @RequestBody Map<String, Object> customerData) {
         try {
+            //Debugging statement to test
+            System.out.println("Received customer data: " + customerData);
 
             // Parse the country URL and extract the ID
-            URL countryUrl = new URL((String) customerData.get("country"));
-            String[] countryPathParts = countryUrl.getPath().split("/");
-            Long countryId = Long.parseLong(countryPathParts[countryPathParts.length - 1]);
+            Object countryObj = customerData.get("country");
+            String countryUrlStr = countryObj instanceof String ? (String) countryObj : null;
+            Long countryId = null;
+            if (countryUrlStr != null) {
+                URL countryUrl = new URL(countryUrlStr);
+                String[] countryPathParts = countryUrl.getPath().split("/");
+                countryId = Long.parseLong(countryPathParts[countryPathParts.length - 1]);
+            }
 
-            // Parse the division URL and extract the ID
-            URL divisionUrl = new URL((String) customerData.get("division"));
-            String[] divisionPathParts = divisionUrl.getPath().split("/");
-            Long divisionId = Long.parseLong(divisionPathParts[divisionPathParts.length - 1]);
+            // Do the same for the division URL
+            Object divisionObj = customerData.get("division");
+            String divisionUrlStr = divisionObj instanceof String ? (String) divisionObj : null;
+            Long divisionId = null;
+            if (divisionUrlStr != null) {
+                URL divisionUrl = new URL(divisionUrlStr);
+                String[] divisionPathParts = divisionUrl.getPath().split("/");
+                divisionId = Long.parseLong(divisionPathParts[divisionPathParts.length - 1]);
+            }
 
             // Get the country and division objects by their IDs
             Country country = countryRepository.findById(countryId).orElse(null);

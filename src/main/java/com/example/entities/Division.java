@@ -30,7 +30,7 @@ public class Division {
     private Country country;
 
     @JsonManagedReference(value = "division-customer")
-    @OneToMany(mappedBy = "division", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "division", fetch = FetchType.EAGER)
     private List<Customer> customers;
 
     // getters and setters

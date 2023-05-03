@@ -5,6 +5,7 @@ import java.math.BigDecimal;
 import java.util.Date;
 import java.util.Set;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @Entity
 @Table(name = "vacations")
@@ -15,20 +16,26 @@ public class Vacation {
     @Column(name = "vacation_id")
     private Long id;
 
+    @JsonProperty("vacation_title")
     @Column(name = "vacation_title")
     private String vacation_title;
 
     @Column(name = "description")
     private String description;
 
+    @JsonProperty("travel_price")
     @Column(name = "travel_fare_price")
     private BigDecimal travel_price;
+
+    @JsonProperty("image_URL")
     @Column(name = "image_url")
     private String image_URL;
 
+    @JsonProperty("create_date")
     @Column(name = "create_date")
     private Date create_date;
 
+    @JsonProperty("last_update")
     @Column(name = "last_update")
     private Date last_update;
 
@@ -50,11 +57,11 @@ public class Vacation {
         this.id = id;
     }
 
-    public String getVacationTitle() {
+    public String getVacation_title() {
         return vacation_title;
     }
 
-    public void setVacationTitle(String vacation_title) {
+    public void setVacation_title(String vacation_title) {
         this.vacation_title = vacation_title;
     }
 
@@ -66,35 +73,35 @@ public class Vacation {
         this.description = description;
     }
 
-    public BigDecimal getTravelPrice() {
+    public BigDecimal getTravel_price() {
         return travel_price;
     }
 
-    public void setTravelPrice(BigDecimal travel_price) {
+    public void setTravel_price(BigDecimal travel_price) {
         this.travel_price = travel_price;
     }
 
-    public String getImageUrl() {
+    public String getImage_URL() {
         return image_URL;
     }
 
-    public void setImageUrl(String image_URL) {
+    public void setImage_URL(String image_URL) {
         this.image_URL = image_URL;
     }
 
-    public Date getCreateDate() {
+    public Date getCreate_date() {
         return create_date;
     }
 
-    public void setCreateDate(Date create_date) {
+    public void setCreate_date(Date create_date) {
         this.create_date = create_date;
     }
 
-    public Date getLastUpdate() {
+    public Date getLast_update() {
         return last_update;
     }
 
-    public void setLastUpdate(Date last_update) {
+    public void setLast_update(Date last_update) {
         this.last_update = last_update;
     }
 

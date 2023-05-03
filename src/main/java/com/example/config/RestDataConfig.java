@@ -50,9 +50,7 @@ public class RestDataConfig implements RepositoryRestConfigurer {
         cors.addMapping("/**")
                 .allowedOrigins("*")
                 .allowedMethods("*")
-                .allowedHeaders("*")
-                .allowCredentials(false)
-                .maxAge(3600);
+                .allowedHeaders("*");
 
 
     }

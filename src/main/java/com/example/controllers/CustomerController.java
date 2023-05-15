@@ -84,7 +84,7 @@ public class CustomerController {
             customer.setFirstName((String) customerData.get("firstName"));
             customer.setLastName((String) customerData.get("lastName"));
             customer.setAddress((String) customerData.get("address"));
-            customer.setPostalCode((String) customerData.get("postal_code"));
+            customer.setPostal_code((String) customerData.get("postal_code"));
             customer.setPhone((String) customerData.get("phone"));
             customer.setDivision(division);
 

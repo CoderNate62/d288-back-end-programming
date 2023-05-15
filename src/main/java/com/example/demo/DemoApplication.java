@@ -42,10 +42,10 @@ public class DemoApplication {
 				Division division1 = divisionRepository.findById(31L).orElse(null);
 
 				Customer customer1 = new Customer();
-				customer1.setFirstName("John");
-				customer1.setLastName("Doe");
+				customer1.setFirstName("Bill");
+				customer1.setLastName("Edwards");
 				customer1.setAddress("123 Main St");
-				customer1.setPostalCode("90001");
+				customer1.setPostal_code("90001");
 				customer1.setPhone("1234567890");
 				customerService.save(customer1);
 
@@ -53,10 +53,10 @@ public class DemoApplication {
 				Division division2 = divisionRepository.findById(4L).orElse(null);
 
 				Customer customer2 = new Customer();
-				customer2.setFirstName("Jane");
-				customer2.setLastName("Smith");
+				customer2.setFirstName("Michael");
+				customer2.setLastName("Johnson");
 				customer2.setAddress("456 Oak St");
-				customer2.setPostalCode("60601");
+				customer2.setPostal_code("60601");
 				customer2.setPhone("2345678901");
 				customerService.save(customer2);
 
@@ -64,10 +64,10 @@ public class DemoApplication {
 				Division division3 = divisionRepository.findById(9L).orElse(null);
 
 				Customer customer3 = new Customer();
-				customer3.setFirstName("Michael");
-				customer3.setLastName("Johnson");
+				customer3.setFirstName("Frank");
+				customer3.setLastName("Lewis");
 				customer3.setAddress("789 Pine St");
-				customer3.setPostalCode("10001");
+				customer3.setPostal_code("10001");
 				customer3.setPhone("3456789012");
 				customerService.save(customer3);
 
@@ -75,10 +75,10 @@ public class DemoApplication {
 				Division division4 = divisionRepository.findById(42L).orElse(null);
 
 				Customer customer4 = new Customer();
-				customer4.setFirstName("Emily");
-				customer4.setLastName("Brown");
+				customer4.setFirstName("Sam");
+				customer4.setLastName("Taylor");
 				customer4.setAddress("1357 Elm St");
-				customer4.setPostalCode("94102");
+				customer4.setPostal_code("94102");
 				customer4.setPhone("4567890123");
 				customerService.save(customer4);
 
@@ -86,10 +86,10 @@ public class DemoApplication {
 				Division division5 = divisionRepository.findById(37L).orElse(null);
 
 				Customer customer5 = new Customer();
-				customer5.setFirstName("William");
-				customer5.setLastName("Davis");
+				customer5.setFirstName("Joe");
+				customer5.setLastName("Williams");
 				customer5.setAddress("2468 Maple St");
-				customer5.setPostalCode("77001");
+				customer5.setPostal_code("77001");
 				customer5.setPhone("5678901234");
 				customerService.save(customer5);
 			}

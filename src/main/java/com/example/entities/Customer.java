@@ -93,11 +93,11 @@ public class Customer {
         this.address = address;
     }
 
-    public String getPostalCode() {
+    public String getPostal_code() {
         return postal_code;
     }
 
-    public void setPostalCode(String postal_code) {
+    public void setPostal_code(String postal_code) {
         this.postal_code = postal_code;
     }
 

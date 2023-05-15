@@ -92,6 +92,4 @@ public class CartItem {
         this.last_update = last_update;
     }
 
-
-
 }
